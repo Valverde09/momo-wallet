@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Accès refusé')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Accès refusé</h1>
+    <div class="carte">
+        <p th:if="${!#strings.isEmpty(message)}" th:text="${message}">Message</p>
+        <p th:if="${#strings.isEmpty(message)}">Votre profil n'a pas le droit d'ouvrir cette page.</p>
+        <a class="btn btn-vert" th:href="@{/}">Retour à l'accueil</a>
+    </div>
+</main>
+</body>
+</html>

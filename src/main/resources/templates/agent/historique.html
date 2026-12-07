@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mes opérations')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Mes opérations</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <form class="row g-2 align-items-end mb-3" method="get" th:action="@{/agent/historique}">
+        <div class="col-6 col-md-3"><label class="form-label" for="tri">Trier par</label>
+            <select class="form-select" id="tri" name="tri">
+                <option value="date" th:selected="${tri == 'date'}">Date</option>
+                <option value="montant" th:selected="${tri == 'montant'}">Montant</option>
+                <option value="commission" th:selected="${tri == 'commission'}">Commission</option>
+            </select></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="ordre">Ordre</label>
+            <select class="form-select" id="ordre" name="ordre">
+                <option value="desc" th:selected="${ordre == 'desc'}">Décroissant</option>
+                <option value="asc" th:selected="${ordre == 'asc'}">Croissant</option>
+            </select></div>
+        <div class="col-12 col-md-2"><button class="btn btn-vert w-100" type="submit">Appliquer</button></div>
+    </form>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Date</th><th>Référence</th><th>Opération</th><th>Compte client</th><th class="text-end">Montant</th><th class="text-end">Frais</th><th class="text-end">Commission</th></tr></thead>
+            <tbody>
+            <tr th:each="t : ${page.content}">
+                <td class="num" th:text="${@fmt.date(t.dateTransaction)}">date</td>
+                <td class="num" th:text="${t.reference}">TX</td>
+                <td th:text="${t.type.libelle}">type</td>
+                <td class="num" th:text="${t.type.name() == 'DEPOT'} ? ${t.compteDestination.numero} : (${t.type.name() == 'RETRAIT'} ? ${t.compteSource.numero} : ${t.compteDestination.numero})">compte</td>
+                <td class="num text-end" th:text="${@fmt.montant(t.montant)}">montant</td>
+                <td class="num text-end" th:text="${@fmt.montant(t.frais)}">frais</td>
+                <td class="num text-end" th:text="${@fmt.montant(t.commissionAgent)}">commission</td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="7" class="text-center text-secondary py-4">Aucune opération enregistrée.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/layout :: pager(${page})}"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Approvisionnement')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main" style="max-width:640px">
+    <h1 class="titre">Approvisionner le float d'un agent</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <p class="text-secondary">Trésorerie disponible (compte système) : <strong class="num" th:text="${@fmt.montant(systeme.solde)}">0 FCFA</strong></p>
+    <div class="carte">
+        <form th:action="@{/admin/approvisionnement}" th:object="${operation}" method="post" novalidate>
+            <input type="hidden" th:field="*{cle}">
+            <div class="mb-3"><label class="form-label" for="numeroCompte">Numéro de compte de l'agent</label>
+                <input class="form-control" id="numeroCompte" th:field="*{numeroCompte}" placeholder="GA0000000000" th:classappend="${#fields.hasErrors('numeroCompte')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{numeroCompte}"></div></div>
+            <div class="mb-3"><label class="form-label" for="montant">Montant (FCFA)</label>
+                <input class="form-control" id="montant" type="number" min="1" step="1" th:field="*{montant}" th:classappend="${#fields.hasErrors('montant')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{montant}"></div></div>
+            <button class="btn btn-vert" type="submit">Créditer le float</button>
+            <a class="btn btn-link" th:href="@{/admin/agents}">Annuler</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

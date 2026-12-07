@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tableau de bord')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Tableau de bord</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="carte indicateur"><div class="libelle">Clients</div><div class="valeur" th:text="${stats.nbClients}">0</div></div></div>
+        <div class="col-6 col-md-3"><div class="carte indicateur"><div class="libelle">Agents</div><div class="valeur" th:text="${stats.nbAgents}">0</div></div></div>
+        <div class="col-6 col-md-3"><div class="carte indicateur"><div class="libelle">Comptes bloqués</div><div class="valeur" th:text="${stats.nbComptesBloques}">0</div></div></div>
+        <div class="col-6 col-md-3"><div class="carte indicateur"><div class="libelle">Transactions aujourd'hui</div><div class="valeur" th:text="${stats.transactionsDuJour}">0</div></div></div>
+        <div class="col-md-6"><div class="carte indicateur"><div class="libelle">Volume total échangé</div><div class="valeur" th:text="${@fmt.montant(stats.volumeTotal)}">0 FCFA</div></div></div>
+        <div class="col-md-6"><div class="carte indicateur"><div class="libelle">Frais perçus</div><div class="valeur" th:text="${@fmt.montant(stats.fraisPercus)}">0 FCFA</div></div></div>
+    </div>
+    <h2 class="sous-titre">Dernières transactions</h2>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Date</th><th>Référence</th><th>Opération</th><th class="text-end">Montant</th><th class="text-end">Frais</th></tr></thead>
+            <tbody>
+            <tr th:each="t : ${derniers}">
+                <td class="num" th:text="${@fmt.date(t.dateTransaction)}">date</td>
+                <td class="num" th:text="${t.reference}">TX</td>
+                <td th:text="${t.type.libelle}">type</td>
+                <td class="num text-end" th:text="${@fmt.montant(t.montant)}">montant</td>
+                <td class="num text-end" th:text="${@fmt.montant(t.frais)}">frais</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(derniers)}"><td colspan="5" class="text-center text-secondary py-4">Aucune transaction pour l'instant.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

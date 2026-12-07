@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Plafonds journaliers')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Plafonds journaliers</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="carte mb-4">
+        <h2 class="sous-titre mt-0" th:text="${plafond.id} != null ? 'Modifier le plafond' : 'Ajouter un plafond'">Plafond</h2>
+        <form class="row g-3" th:action="@{/admin/plafonds}" th:object="${plafond}" method="post" novalidate>
+            <input type="hidden" th:field="*{id}">
+            <div class="col-md-3"><label class="form-label" for="typeCompte">Type de compte</label>
+                <select class="form-select" id="typeCompte" th:field="*{typeCompte}" th:classappend="${#fields.hasErrors('typeCompte')} ? 'is-invalid'">
+                    <option value="">Choisir</option>
+                    <option th:each="c : ${typesCompte}" th:value="${c}" th:text="${c.name() == 'CLIENT'} ? 'Client' : 'Agent'"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{typeCompte}"></div></div>
+            <div class="col-md-3"><label class="form-label" for="typeTransaction">Opération</label>
+                <select class="form-select" id="typeTransaction" th:field="*{typeTransaction}" th:classappend="${#fields.hasErrors('typeTransaction')} ? 'is-invalid'">
+                    <option value="">Choisir</option>
+                    <option th:each="t : ${types}" th:value="${t}" th:text="${t.libelle}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{typeTransaction}"></div></div>
+            <div class="col-md-4"><label class="form-label" for="montantJournalier">Cumul maximal par jour (FCFA)</label>
+                <input class="form-control" id="montantJournalier" type="number" step="1" min="1" th:field="*{montantJournalier}" th:classappend="${#fields.hasErrors('montantJournalier')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{montantJournalier}"></div></div>
+            <div class="col-md-2 d-flex align-items-end"><button class="btn btn-vert w-100" type="submit">Enregistrer</button></div>
+            <div class="col-12" th:if="${plafond.id != null}"><a th:href="@{/admin/plafonds}">Annuler la modification</a></div>
+        </form>
+    </div>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Type de compte</th><th>Opération</th><th class="text-end">Plafond par jour</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${plafonds}">
+                <td th:text="${p.typeCompte.name() == 'CLIENT'} ? 'Client' : 'Agent'">type</td>
+                <td th:text="${p.typeTransaction.libelle}">opération</td>
+                <td class="num text-end" th:text="${@fmt.montant(p.montantJournalier)}">0</td>
+                <td class="text-end"><div class="d-flex gap-1 justify-content-end">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/plafonds(modifier=${p.id})}">Modifier</a>
+                    <form th:action="@{/admin/plafonds/{id}/supprimer(id=${p.id})}" method="post"
+                          onsubmit="return confirm('Supprimer ce plafond ? L\'opération ne sera plus limitée.');">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                    </form></div></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(plafonds)}"><td colspan="4" class="text-center text-secondary py-4">Aucun plafond défini : les opérations ne sont pas limitées.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

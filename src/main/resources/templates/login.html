@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Connexion')}"></head>
+<body>
+<main class="connexion px-3">
+    <h1 class="h3 fw-bold mb-1">MoMo <span style="color:var(--vert)">Gabon</span></h1>
+    <p class="text-secondary mb-4">Portefeuille électronique (simulation pédagogique)</p>
+    <div class="carte">
+        <div class="alert alert-success" th:if="${succes}" th:text="${succes}"></div>
+        <div class="alert alert-danger" th:if="${param.erreur}">Téléphone ou mot de passe incorrect, ou compte désactivé.</div>
+        <div class="alert alert-info" th:if="${param.deconnecte}">Vous êtes déconnecté.</div>
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="telephone">Numéro de téléphone</label>
+                <input class="form-control" id="telephone" name="telephone" type="tel" autocomplete="username" required autofocus>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="motDePasse">Mot de passe</label>
+                <input class="form-control" id="motDePasse" name="motDePasse" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-vert w-100" type="submit">Se connecter</button>
+        </form>
+    </div>
+    <p class="mt-3 text-center">Pas encore de compte ? <a th:href="@{/inscription}">Ouvrir un compte client</a></p>
+</main>
+</body>
+</html>

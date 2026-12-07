@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Envoyer de l\'argent')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main" style="max-width:640px">
+    <h1 class="titre">Envoyer de l'argent</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <p class="text-secondary">Solde disponible : <strong class="num" th:text="${@fmt.montant(stats.solde)}">0 FCFA</strong>
+        <span th:if="${stats.plafondTransfertRestant != null}"> · Plafond restant aujourd'hui : <strong class="num" th:text="${@fmt.montant(stats.plafondTransfertRestant)}">0 FCFA</strong></span></p>
+    <div class="carte">
+        <form th:action="@{/client/transfert}" th:object="${operation}" method="post" novalidate>
+            <input type="hidden" th:field="*{cle}">
+            <div class="mb-3">
+                <label class="form-label" for="numeroCompte">Numéro de compte du bénéficiaire</label>
+                <input class="form-control" id="numeroCompte" th:field="*{numeroCompte}" placeholder="GA0000000000" th:classappend="${#fields.hasErrors('numeroCompte')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{numeroCompte}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="montant">Montant (FCFA)</label>
+                <input class="form-control" id="montant" type="number" min="1" step="1" th:field="*{montant}" th:classappend="${#fields.hasErrors('montant')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{montant}"></div>
+                <div class="form-text">Les frais du barème s'ajoutent au montant et vous sont indiqués après l'envoi.</div>
+            </div>
+            <button class="btn btn-vert" type="submit">Envoyer</button>
+            <a class="btn btn-link" th:href="@{/client/dashboard}">Annuler</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

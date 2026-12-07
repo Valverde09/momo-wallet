@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Relevé de compte')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Relevé de compte</h1>
+    <form class="row g-2 align-items-end mb-3 no-print" method="get" th:action="@{/client/releve}">
+        <div class="col-6 col-md-3"><label class="form-label" for="debut">Du</label>
+            <input class="form-control" type="date" id="debut" name="debut" th:value="${debut}"></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="fin">Au</label>
+            <input class="form-control" type="date" id="fin" name="fin" th:value="${fin}"></div>
+        <div class="col-12 col-md-6 d-flex gap-2">
+            <button class="btn btn-vert" type="submit">Afficher</button>
+            <button class="btn btn-outline-secondary" type="button" onclick="window.print()">Imprimer</button>
+        </div>
+    </form>
+    <div class="carte">
+        <p class="mb-1"><strong th:text="${nomUtilisateur}">Titulaire</strong> · Compte <span class="num" th:text="${compte.numero}">GA</span></p>
+        <p class="text-secondary">Période du <span th:text="${@fmt.jour(debut)}">01/01/2026</span> au <span th:text="${@fmt.jour(fin)}">31/01/2026</span></p>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Date</th><th>Référence</th><th>Opération</th><th>Contrepartie</th><th class="text-end">Variation</th></tr></thead>
+                <tbody>
+                <tr th:each="t : ${lignes}">
+                    <td class="num" th:text="${@fmt.date(t.dateTransaction)}">date</td>
+                    <td class="num" th:text="${t.reference}">TX</td>
+                    <td th:text="${t.type.libelle}">type</td>
+                    <td class="num" th:text="${t.compteSource.id == compte.id} ? ${t.compteDestination.numero} : ${t.compteSource.numero}">compte</td>
+                    <td class="num text-end" th:text="${@fmt.signe(t.impactSur(compte.id))}"
+                        th:classappend="${t.impactSur(compte.id).signum() >= 0} ? 'montant-plus' : 'montant-moins'">montant</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(lignes)}"><td colspan="5" class="text-center text-secondary py-3">Aucune opération sur cette période.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mb-1">Total des entrées : <strong class="num montant-plus" th:text="${@fmt.montant(entrees)}">0 FCFA</strong></p>
+        <p class="mb-1">Total des sorties (frais inclus) : <strong class="num montant-moins" th:text="${@fmt.montant(sorties)}">0 FCFA</strong></p>
+        <p class="mb-0">Solde actuel du compte : <strong class="num" th:text="${@fmt.montant(compte.solde)}">0 FCFA</strong></p>
+    </div>
+</main>
+</body>
+</html>

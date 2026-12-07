@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Historique')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Historique des opérations</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <form class="carte row g-2 align-items-end mb-3" method="get" th:action="@{/client/historique}">
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="type">Opération</label>
+            <select class="form-select" id="type" name="type">
+                <option value="">Toutes</option>
+                <option th:each="t : ${types}" th:value="${t}" th:text="${t.libelle}" th:selected="${t == type}"></option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2"><label class="form-label" for="debut">Du</label>
+            <input class="form-control" type="date" id="debut" name="debut" th:value="${debut}"></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="fin">Au</label>
+            <input class="form-control" type="date" id="fin" name="fin" th:value="${fin}"></div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="tri">Trier par</label>
+            <select class="form-select" id="tri" name="tri">
+                <option value="date" th:selected="${tri == 'date'}">Date</option>
+                <option value="montant" th:selected="${tri == 'montant'}">Montant</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label" for="ordre">Ordre</label>
+            <select class="form-select" id="ordre" name="ordre">
+                <option value="desc" th:selected="${ordre == 'desc'}">Décroissant</option>
+                <option value="asc" th:selected="${ordre == 'asc'}">Croissant</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2"><button class="btn btn-vert w-100" type="submit">Filtrer</button></div>
+    </form>
+
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Date</th><th>Référence</th><th>Opération</th><th>Contrepartie</th><th class="text-end">Frais</th><th class="text-end">Montant</th></tr></thead>
+            <tbody>
+            <tr th:each="t : ${page.content}">
+                <td class="num" th:text="${@fmt.date(t.dateTransaction)}">date</td>
+                <td class="num" th:text="${t.reference}">TX</td>
+                <td th:text="${t.type.libelle}">type</td>
+                <td class="num" th:text="${t.compteSource.id == compteId} ? ${t.compteDestination.numero} : ${t.compteSource.numero}">compte</td>
+                <td class="num text-end" th:text="${t.compteSource.id == compteId} ? ${@fmt.montant(t.frais)} : '-'">frais</td>
+                <td class="num text-end" th:text="${@fmt.signe(t.impactSur(compteId))}"
+                    th:classappend="${t.impactSur(compteId).signum() >= 0} ? 'montant-plus' : 'montant-moins'">montant</td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="6" class="text-center text-secondary py-4">Aucune opération ne correspond à ces filtres.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/layout :: pager(${page})}"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Barème de frais')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Barème de frais par tranche de montant</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="carte mb-4">
+        <h2 class="sous-titre mt-0" th:text="${bareme.id} != null ? 'Modifier la tranche' : 'Ajouter une tranche'">Tranche</h2>
+        <form class="row g-3" th:action="@{/admin/baremes}" th:object="${bareme}" method="post" novalidate>
+            <input type="hidden" th:field="*{id}">
+            <div class="col-md-3"><label class="form-label" for="typeTransaction">Opération</label>
+                <select class="form-select" id="typeTransaction" th:field="*{typeTransaction}" th:classappend="${#fields.hasErrors('typeTransaction')} ? 'is-invalid'">
+                    <option value="">Choisir</option>
+                    <option th:each="t : ${types}" th:value="${t}" th:text="${t.libelle}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{typeTransaction}"></div></div>
+            <div class="col-md-3"><label class="form-label" for="montantMin">Montant minimum</label>
+                <input class="form-control" id="montantMin" type="number" step="1" min="0" th:field="*{montantMin}" th:classappend="${#fields.hasErrors('montantMin')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{montantMin}"></div></div>
+            <div class="col-md-3"><label class="form-label" for="montantMax">Montant maximum</label>
+                <input class="form-control" id="montantMax" type="number" step="1" min="0" th:field="*{montantMax}" th:classappend="${#fields.hasErrors('montantMax')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{montantMax}"></div></div>
+            <div class="col-md-3"><label class="form-label" for="frais">Frais (FCFA)</label>
+                <input class="form-control" id="frais" type="number" step="1" min="0" th:field="*{frais}" th:classappend="${#fields.hasErrors('frais')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{frais}"></div></div>
+            <div class="col-12">
+                <button class="btn btn-vert" type="submit">Enregistrer la tranche</button>
+                <a class="btn btn-link" th:if="${bareme.id != null}" th:href="@{/admin/baremes}">Annuler la modification</a>
+            </div>
+        </form>
+    </div>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Opération</th><th class="text-end">De</th><th class="text-end">À</th><th class="text-end">Frais</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="b : ${tranches}">
+                <td th:text="${b.typeTransaction.libelle}">type</td>
+                <td class="num text-end" th:text="${@fmt.montant(b.montantMin)}">0</td>
+                <td class="num text-end" th:text="${@fmt.montant(b.montantMax)}">0</td>
+                <td class="num text-end" th:text="${@fmt.montant(b.frais)}">0</td>
+                <td class="text-end"><div class="d-flex gap-1 justify-content-end">
+                    <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/baremes(modifier=${b.id})}">Modifier</a>
+                    <form th:action="@{/admin/baremes/{id}/supprimer(id=${b.id})}" method="post"
+                          onsubmit="return confirm('Supprimer cette tranche du barème ?');">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                    </form></div></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(tranches)}"><td colspan="5" class="text-center text-secondary py-4">Aucune tranche. Sans barème, aucune opération n'est possible.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

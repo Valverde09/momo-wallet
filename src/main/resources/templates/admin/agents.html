@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agents')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="titre mb-0">Agents</h1>
+        <div class="d-flex gap-2">
+            <a class="btn btn-soleil" th:href="@{/admin/approvisionnement}">Approvisionner un float</a>
+            <a class="btn btn-vert" th:href="@{/admin/agents/nouveau}">Nouvel agent</a>
+        </div>
+    </div>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <form class="row g-2 mb-3" method="get" th:action="@{/admin/agents}">
+        <div class="col-8 col-md-4"><input class="form-control" name="q" th:value="${q}" placeholder="Code, nom ou zone" aria-label="Recherche"></div>
+        <div class="col-4 col-md-2"><button class="btn btn-vert w-100" type="submit">Rechercher</button></div>
+    </form>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Code</th><th>Agent</th><th>Zone</th><th class="text-end">Commission</th><th>Compte</th><th class="text-end">Float</th><th>Accès</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="v : ${page.content}">
+                <td class="num" th:text="${v.agent.codeAgent}">AG0001</td>
+                <td><span th:text="${v.agent.utilisateur.nomComplet}">Nom</span><br><small class="text-secondary num" th:text="${v.agent.utilisateur.telephone}">tel</small></td>
+                <td th:text="${v.agent.zone}">Zone</td>
+                <td class="num text-end" th:text="${v.agent.tauxCommission} + ' %'">40 %</td>
+                <td class="num" th:text="${v.compte.numero}">GA</td>
+                <td class="num text-end" th:text="${@fmt.montant(v.compte.solde)}">0 FCFA</td>
+                <td><span class="badge" th:classappend="${v.agent.utilisateur.actif} ? 'badge-actif' : 'badge-bloque'" th:text="${v.agent.utilisateur.actif} ? 'Actif' : 'Désactivé'">Actif</span></td>
+                <td class="text-end">
+                    <div class="d-flex gap-1 justify-content-end">
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/approvisionnement(compte=${v.compte.numero})}">Float</a>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/agents/{id}/modifier(id=${v.agent.id})}">Modifier</a>
+                        <form th:action="@{/admin/agents/{id}/activation(id=${v.agent.id})}" method="post"
+                              onsubmit="return confirm('Changer l\'accès de cet agent à l\'application ?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit" th:text="${v.agent.utilisateur.actif} ? 'Désactiver' : 'Réactiver'">Désactiver</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="8" class="text-center text-secondary py-4">Aucun agent. Créez le premier agent pour permettre les dépôts et retraits.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/layout :: pager(${page})}"></div>
+</main>
+</body>
+</html>

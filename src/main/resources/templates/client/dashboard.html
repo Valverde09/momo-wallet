@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mon compte')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <section class="solde-panneau mb-4">
+        <div class="libelle">Solde disponible</div>
+        <div class="solde"><span th:text="${#numbers.formatDecimal(stats.solde, 1, 'WHITESPACE', 0, 'COMMA')}">0</span><small>FCFA</small></div>
+        <div class="libelle mt-2">Compte <span class="num" th:text="${stats.numeroCompte}">GA0000000000</span></div>
+        <div class="mt-2" th:if="${stats.bloque}"><span class="badge badge-bloque">Compte bloqué : les opérations sont suspendues</span></div>
+    </section>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="carte indicateur">
+                <div class="libelle">Transferts envoyés aujourd'hui</div>
+                <div class="valeur" th:text="${@fmt.montant(stats.transfertsDuJour)}">0 FCFA</div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="carte indicateur">
+                <div class="libelle">Plafond de transfert restant aujourd'hui</div>
+                <div class="valeur" th:text="${stats.plafondTransfertRestant != null} ? ${@fmt.montant(stats.plafondTransfertRestant)} : 'Aucun plafond'">0 FCFA</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-2">
+        <a class="btn btn-vert" th:href="@{/client/transfert}">Envoyer de l'argent</a>
+        <a class="btn btn-outline-secondary" th:href="@{/client/releve}">Voir mon relevé</a>
+    </div>
+
+    <h2 class="sous-titre">Dernières opérations</h2>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Date</th><th>Opération</th><th>Contrepartie</th><th class="text-end">Montant</th></tr></thead>
+            <tbody>
+            <tr th:each="t : ${derniers}">
+                <td class="num" th:text="${@fmt.date(t.dateTransaction)}">date</td>
+                <td th:text="${t.type.libelle}">type</td>
+                <td class="num" th:text="${t.compteSource.id == compteId} ? ${t.compteDestination.numero} : ${t.compteSource.numero}">compte</td>
+                <td class="num text-end" th:text="${@fmt.signe(t.impactSur(compteId))}"
+                    th:classappend="${t.impactSur(compteId).signum() >= 0} ? 'montant-plus' : 'montant-moins'">montant</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(derniers)}"><td colspan="4" class="text-center text-secondary py-4">Aucune opération pour l'instant. Déposez de l'argent chez un agent pour commencer.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

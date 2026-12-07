@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Journal des actions')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Journal des actions</h1>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Quand</th><th>Qui</th><th>Quoi</th><th>Détails</th></tr></thead>
+            <tbody>
+            <tr th:each="j : ${page.content}">
+                <td class="num" th:text="${@fmt.date(j.dateAction)}">date</td>
+                <td class="num" th:text="${j.auteur}">auteur</td>
+                <td th:text="${j.action}">action</td>
+                <td th:text="${j.details}">détails</td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="4" class="text-center text-secondary py-4">Le journal est vide.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/layout :: pager(${page})}"></div>
+</main>
+</body>
+</html>

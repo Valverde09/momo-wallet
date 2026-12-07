@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Comptes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Comptes</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <form class="carte row g-2 align-items-end mb-3" method="get" th:action="@{/admin/comptes}">
+        <div class="col-12 col-md-3"><label class="form-label" for="q">Recherche</label>
+            <input class="form-control" id="q" name="q" th:value="${q}" placeholder="Numéro, nom ou téléphone"></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="type">Type</label>
+            <select class="form-select" id="type" name="type">
+                <option value="">Tous</option>
+                <option th:each="t : ${types}" th:value="${t}" th:text="${t.name() == 'CLIENT'} ? 'Client' : 'Agent'" th:selected="${t == type}"></option>
+            </select></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="tri">Trier par</label>
+            <select class="form-select" id="tri" name="tri">
+                <option value="date" th:selected="${tri == 'date'}">Création</option>
+                <option value="nom" th:selected="${tri == 'nom'}">Nom</option>
+                <option value="numero" th:selected="${tri == 'numero'}">Numéro</option>
+                <option value="solde" th:selected="${tri == 'solde'}">Solde</option>
+            </select></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="ordre">Ordre</label>
+            <select class="form-select" id="ordre" name="ordre">
+                <option value="desc" th:selected="${ordre == 'desc'}">Décroissant</option>
+                <option value="asc" th:selected="${ordre == 'asc'}">Croissant</option>
+            </select></div>
+        <div class="col-6 col-md-2"><button class="btn btn-vert w-100" type="submit">Rechercher</button></div>
+    </form>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Numéro</th><th>Titulaire</th><th>Téléphone</th><th>Type</th><th class="text-end">Solde</th><th>État</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${page.content}">
+                <td class="num" th:text="${c.numero}">GA</td>
+                <td th:text="${c.utilisateur.nomComplet}">Nom</td>
+                <td class="num" th:text="${c.utilisateur.telephone}">tel</td>
+                <td><span class="badge badge-type" th:text="${c.type.name() == 'CLIENT'} ? 'Client' : (${c.type.name() == 'AGENT'} ? 'Agent' : 'Système')">Type</span></td>
+                <td class="num text-end" th:text="${@fmt.montant(c.solde)}">solde</td>
+                <td><span class="badge" th:classappend="${c.bloque} ? 'badge-bloque' : 'badge-actif'" th:text="${c.bloque} ? 'Bloqué' : 'Actif'">Actif</span></td>
+                <td class="text-end">
+                    <form th:if="${!c.bloque and c.type.name() != 'SYSTEME'}" th:action="@{/admin/comptes/{id}/blocage(id=${c.id})}" method="post"
+                          onsubmit="return confirm('Bloquer ce compte ? Aucune opération ne sera possible tant qu\'il reste bloqué.');">
+                        <input type="hidden" name="bloque" value="true">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Bloquer</button>
+                    </form>
+                    <form th:if="${c.bloque}" th:action="@{/admin/comptes/{id}/blocage(id=${c.id})}" method="post">
+                        <input type="hidden" name="bloque" value="false">
+                        <button class="btn btn-sm btn-outline-success" type="submit">Débloquer</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="7" class="text-center text-secondary py-4">Aucun compte ne correspond à cette recherche.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/layout :: pager(${page})}"></div>
+</main>
+</body>
+</html>

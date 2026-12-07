@@ -1,0 +1,50 @@
+:root {
+  --ink: #10261f;
+  --vert: #0e6b50;
+  --vert-fonce: #0a4f3b;
+  --soleil: #f4b942;
+  --lagune: #2f5d8c;
+  --fond: #f2f5f4;
+  --bord: #d5ddda;
+  --danger: #b3261e;
+}
+body { background: var(--fond); color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+.app-nav { background: var(--vert-fonce); }
+.app-nav .navbar-brand { color: #fff; font-weight: 700; letter-spacing: .01em; }
+.app-nav .navbar-brand span { color: var(--soleil); }
+.app-nav .nav-link { color: #d6e9e2; }
+.app-nav .nav-link:hover, .app-nav .nav-link:focus { color: #fff; }
+.app-nav .navbar-toggler { border-color: #5d8f80; }
+.app-nav .navbar-toggler-icon { filter: invert(1); }
+.app-main { padding-top: 1.75rem; padding-bottom: 3rem; max-width: 1080px; }
+h1.titre { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.25rem; }
+h2.sous-titre { font-size: 1.1rem; font-weight: 700; margin: 1.75rem 0 .75rem; }
+.carte { background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 1.25rem; }
+.solde-panneau { background: var(--vert-fonce); color: #fff; border-radius: 8px; padding: 1.5rem; }
+.solde-panneau .libelle { color: #b9d8cd; font-size: .9rem; }
+.solde { font-size: clamp(2.2rem, 7vw, 3.5rem); font-weight: 700; letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums; line-height: 1.1; }
+.solde small { font-size: .4em; font-weight: 600; color: var(--soleil); margin-left: .35rem; }
+.indicateur .valeur { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.indicateur .libelle { color: #5a6d66; font-size: .9rem; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.montant-plus { color: var(--vert); font-weight: 600; }
+.montant-moins { color: var(--danger); font-weight: 600; }
+.btn-vert { background: var(--vert); border-color: var(--vert); color: #fff; }
+.btn-vert:hover, .btn-vert:focus { background: var(--vert-fonce); border-color: var(--vert-fonce); color: #fff; }
+.btn-soleil { background: var(--soleil); border-color: var(--soleil); color: var(--ink); font-weight: 600; }
+.btn-soleil:hover { background: #e6a92c; border-color: #e6a92c; color: var(--ink); }
+.table > :not(caption) > * > * { padding: .6rem .75rem; vertical-align: middle; }
+.table thead th { font-weight: 600; background: #eaf0ee; border-bottom: 1px solid var(--bord); }
+.badge-bloque { background: #fbe4e2; color: var(--danger); font-weight: 600; }
+.badge-actif { background: #dff1ea; color: var(--vert-fonce); font-weight: 600; }
+.badge-type { background: #e3ebf3; color: var(--lagune); font-weight: 600; }
+.connexion { max-width: 420px; margin: 4rem auto; }
+a { color: var(--lagune); }
+:focus-visible { outline: 3px solid var(--soleil); outline-offset: 2px; }
+@media print {
+  .no-print, nav, .pagination { display: none !important; }
+  body { background: #fff; }
+  .carte { border: none; padding: 0; }
+}

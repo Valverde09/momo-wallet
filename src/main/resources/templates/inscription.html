@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Ouvrir un compte')}"></head>
+<body>
+<main class="connexion px-3">
+    <h1 class="h3 fw-bold mb-3">Ouvrir un compte client</h1>
+    <div class="carte">
+        <div class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></div>
+        <form th:action="@{/inscription}" th:object="${inscription}" method="post" novalidate>
+            <div class="mb-3">
+                <label class="form-label" for="nom">Nom</label>
+                <input class="form-control" id="nom" th:field="*{nom}" th:classappend="${#fields.hasErrors('nom')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{nom}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="prenom">Prénom</label>
+                <input class="form-control" id="prenom" th:field="*{prenom}" th:classappend="${#fields.hasErrors('prenom')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{prenom}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="telephone">Numéro de téléphone (identifiant de connexion)</label>
+                <input class="form-control" id="telephone" type="tel" th:field="*{telephone}" th:classappend="${#fields.hasErrors('telephone')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{telephone}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email">E-mail (facultatif)</label>
+                <input class="form-control" id="email" type="email" th:field="*{email}" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{email}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="motDePasse">Mot de passe (8 caractères minimum)</label>
+                <input class="form-control" id="motDePasse" type="password" th:field="*{motDePasse}" autocomplete="new-password" th:classappend="${#fields.hasErrors('motDePasse')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{motDePasse}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="confirmation">Confirmer le mot de passe</label>
+                <input class="form-control" id="confirmation" type="password" th:field="*{confirmation}" autocomplete="new-password" th:classappend="${#fields.hasErrors('confirmation')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{confirmation}"></div>
+            </div>
+            <button class="btn btn-vert w-100" type="submit">Créer mon compte</button>
+        </form>
+    </div>
+    <p class="mt-3 text-center"><a th:href="@{/login}">Retour à la connexion</a></p>
+</main>
+</body>
+</html>

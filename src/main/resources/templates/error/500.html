@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erreur du serveur')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Erreur du serveur</h1>
+    <div class="carte">
+        <p th:if="${!#strings.isEmpty(message)}" th:text="${message}">Message</p>
+        <p th:if="${#strings.isEmpty(message)}">Une erreur inattendue s'est produite. Réessayez, puis contactez l'administrateur si elle persiste.</p>
+        <a class="btn btn-vert" th:href="@{/}">Retour à l'accueil</a>
+    </div>
+</main>
+</body>
+</html>

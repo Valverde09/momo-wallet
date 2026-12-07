@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Opération impossible')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Opération impossible</h1>
+    <div class="carte">
+        <p th:text="${message}">Message</p>
+        <a class="btn btn-vert" href="javascript:history.back()">Revenir à la page précédente</a>
+    </div>
+</main>
+</body>
+</html>

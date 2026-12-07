@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Page introuvable')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Page introuvable</h1>
+    <div class="carte">
+        <p th:if="${!#strings.isEmpty(message)}" th:text="${message}">Message</p>
+        <p th:if="${#strings.isEmpty(message)}">La page ou la ressource demandée est introuvable.</p>
+        <a class="btn btn-vert" th:href="@{/}">Retour à l'accueil</a>
+    </div>
+</main>
+</body>
+</html>

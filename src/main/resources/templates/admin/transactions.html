@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Transactions')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main">
+    <h1 class="titre">Transactions</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <form class="carte row g-2 align-items-end mb-3" method="get" th:action="@{/admin/transactions}">
+        <div class="col-12 col-md-3"><label class="form-label" for="q">Recherche</label>
+            <input class="form-control" id="q" name="q" th:value="${q}" placeholder="Référence ou numéro de compte"></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="type">Opération</label>
+            <select class="form-select" id="type" name="type">
+                <option value="">Toutes</option>
+                <option th:each="t : ${types}" th:value="${t}" th:text="${t.libelle}" th:selected="${t == type}"></option>
+            </select></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="tri">Trier par</label>
+            <select class="form-select" id="tri" name="tri">
+                <option value="date" th:selected="${tri == 'date'}">Date</option>
+                <option value="montant" th:selected="${tri == 'montant'}">Montant</option>
+                <option value="frais" th:selected="${tri == 'frais'}">Frais</option>
+            </select></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="ordre">Ordre</label>
+            <select class="form-select" id="ordre" name="ordre">
+                <option value="desc" th:selected="${ordre == 'desc'}">Décroissant</option>
+                <option value="asc" th:selected="${ordre == 'asc'}">Croissant</option>
+            </select></div>
+        <div class="col-6 col-md-2"><button class="btn btn-vert w-100" type="submit">Rechercher</button></div>
+    </form>
+    <div class="carte p-0 table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Date</th><th>Référence</th><th>Opération</th><th>Débité</th><th>Crédité</th><th class="text-end">Montant</th><th class="text-end">Frais</th></tr></thead>
+            <tbody>
+            <tr th:each="t : ${page.content}">
+                <td class="num" th:text="${@fmt.date(t.dateTransaction)}">date</td>
+                <td class="num" th:text="${t.reference}">TX</td>
+                <td th:text="${t.type.libelle}">type</td>
+                <td class="num" th:text="${t.compteSource.numero}">GA</td>
+                <td class="num" th:text="${t.compteDestination.numero}">GA</td>
+                <td class="num text-end" th:text="${@fmt.montant(t.montant)}">montant</td>
+                <td class="num text-end" th:text="${@fmt.montant(t.frais)}">frais</td>
+            </tr>
+            <tr th:if="${page.empty}"><td colspan="7" class="text-center text-secondary py-4">Aucune transaction ne correspond à cette recherche.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:replace="~{fragments/layout :: pager(${page})}"></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Agent')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container app-main" style="max-width:640px">
+    <h1 class="titre" th:text="${modification} ? 'Modifier l\'agent' : 'Nouvel agent'">Agent</h1>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="carte">
+        <form th:action="${modification} ? @{/admin/agents/{id}(id=${agent.id})} : @{/admin/agents}" th:object="${agent}" method="post" novalidate>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="nom">Nom</label>
+                    <input class="form-control" id="nom" th:field="*{nom}" th:classappend="${#fields.hasErrors('nom')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:errors="*{nom}"></div></div>
+                <div class="col-md-6"><label class="form-label" for="prenom">Prénom</label>
+                    <input class="form-control" id="prenom" th:field="*{prenom}" th:classappend="${#fields.hasErrors('prenom')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:errors="*{prenom}"></div></div>
+                <div class="col-md-6"><label class="form-label" for="telephone">Téléphone (identifiant de connexion)</label>
+                    <input class="form-control" id="telephone" type="tel" th:field="*{telephone}" th:classappend="${#fields.hasErrors('telephone')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:errors="*{telephone}"></div></div>
+                <div class="col-md-6"><label class="form-label" for="email">E-mail (facultatif)</label>
+                    <input class="form-control" id="email" type="email" th:field="*{email}" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:errors="*{email}"></div></div>
+                <div class="col-md-6"><label class="form-label" for="zone">Zone d'activité</label>
+                    <input class="form-control" id="zone" th:field="*{zone}" placeholder="Ex. Libreville, Akanda" th:classappend="${#fields.hasErrors('zone')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:errors="*{zone}"></div></div>
+                <div class="col-md-6"><label class="form-label" for="tauxCommission">Part des frais reversée (%)</label>
+                    <input class="form-control" id="tauxCommission" type="number" step="0.01" min="0" max="100" th:field="*{tauxCommission}" th:classappend="${#fields.hasErrors('tauxCommission')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:errors="*{tauxCommission}"></div></div>
+                <div class="col-12"><label class="form-label" for="motDePasse" th:text="${modification} ? 'Nouveau mot de passe (laisser vide pour ne pas le changer)' : 'Mot de passe (8 caractères minimum)'">Mot de passe</label>
+                    <input class="form-control" id="motDePasse" type="password" th:field="*{motDePasse}" autocomplete="new-password" th:classappend="${#fields.hasErrors('motDePasse')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:errors="*{motDePasse}"></div></div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-vert" type="submit">Enregistrer</button>
+                <a class="btn btn-link" th:href="@{/admin/agents}">Annuler</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
